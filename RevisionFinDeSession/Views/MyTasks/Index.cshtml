@@ -20,9 +20,9 @@
         // TODO: Il faut également retirer le bouton Complete et le remplacer par la date de complétion de la tâche
         // Note: La date de complétion doit être affichée en format court et en gras. La méthode toLocaleDateString() de la classe Date va être utile.
         $(".complete").click(function() {
-            let bouton = $(this);
+            let bouton = $(this); // Avant l'appel
             $.get("/MyTasks/Complete", { "id": bouton.attr("taskId") },
-                function(date) {
+                function(date) { //sert a modifier la page
                     let dateCourte = new Date(date).toLocaleDateString();
                     bouton.parent().html("<b>" + dateCourte + "</b>");
                 }

@@ -8,7 +8,7 @@ namespace RevisionFinDeSession.Models
     
     public class MyTask
     {
-        public int Id { get; set; }
+        public int Id { get; set; } // Clé primaire : Id 
 
         [DisplayName("Name")]
         [Required(ErrorMessage = "NameRequired")]
@@ -20,12 +20,12 @@ namespace RevisionFinDeSession.Models
         [StringLength(1024, MinimumLength = 10, ErrorMessage = "CommentsLength")]
         public string Comments { get; set; } = null!;
 
-        public DateTime? CompletionDate { get; set; }
+        public DateTime? CompletionDate { get; set; } // ? = optionnel (il est nullable)
 
         // Relation
         public int ProjectId { get; set; }                 // clé étrangère
         [JsonIgnore]                                       // évite la boucle JSON (cours 21)
-        [ValidateNever]
+        [ValidateNever]                                    // évite l'erreur ModelState
         public virtual Project Project { get; set; } = null!;
     }
 
