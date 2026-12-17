@@ -18,13 +18,16 @@ namespace RevisionFinDeSession.Controllers
         // GET: Taches
         public async Task<IActionResult> Index()
         {
-            var myTasks = await _context.MyTasks.ToListAsync();
+            var myTasks = await _context.MyTasks
+                .Include(t => t.Project)
+                .ToListAsync();
             return View(myTasks);
         }
 
         // GET: Taches/Create
         public IActionResult Create()
         {
+            ViewBag.ProjectId = new SelectList(_context.Projects, "Id", "Name");
             return View();
         }
 
@@ -41,6 +44,7 @@ namespace RevisionFinDeSession.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
+            ViewBag.ProjectId = new SelectList(_context.Projects, "Id", "Name", tache.ProjectId);
             return View(tache);
         }
 
@@ -50,9 +54,34 @@ namespace RevisionFinDeSession.Controllers
         }
 
         // TODO: Ajouter une méthode Complete pour marquer une tâche comme complétée et retourner un JsonResult
-        
+
         // TODO: Ajouter une méthode Delete pour supprimer une tâche
-        
-        
+
+        [HttpGet]                                                    
+        public async Task<IActionResult> Complete(int id)             
+        {
+            MyTask? tache = await _context.MyTasks.FindAsync(id);     
+            if (tache == null)                                        
+                return NotFound("Could not find task with id: " + id);
+
+            tache.CompletionDate = DateTime.Now;                      
+            await _context.SaveChangesAsync();                        
+
+            return Json(tache.CompletionDate); 
+        }
+
+        // Delete : supprime la tâche
+        [HttpGet]                                                   
+        public async Task<IActionResult> Delete(int id)              
+        {
+            MyTask? tache = await _context.MyTasks.FindAsync(id);     
+            if (tache == null)                                       
+                return NotFound();                                    
+
+            _context.MyTasks.Remove(tache);                           
+            await _context.SaveChangesAsync();                        
+            return Ok();                                              
+        }
+
     }
 }
