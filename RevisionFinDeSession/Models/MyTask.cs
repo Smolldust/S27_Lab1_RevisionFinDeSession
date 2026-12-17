@@ -10,12 +10,14 @@ namespace RevisionFinDeSession.Models
     {
         public int Id { get; set; }
 
-        [Required]
-        [StringLength(64, MinimumLength = 4)]
+        [DisplayName("Name")]
+        [Required(ErrorMessage = "NameRequired")]
+        [StringLength(64, MinimumLength = 4, ErrorMessage = "NameLength")]
         public string Name { get; set; } = null!;
 
-        [Required]
-        [StringLength(1024, MinimumLength = 10)]
+        [DisplayName("Comments")]
+        [Required(ErrorMessage = "CommentsRequired")]
+        [StringLength(1024, MinimumLength = 10, ErrorMessage = "CommentsLength")]
         public string Comments { get; set; } = null!;
 
         public DateTime? CompletionDate { get; set; }
@@ -23,6 +25,7 @@ namespace RevisionFinDeSession.Models
         // Relation
         public int ProjectId { get; set; }                 // clé étrangère
         [JsonIgnore]                                       // évite la boucle JSON (cours 21)
+        [ValidateNever]
         public virtual Project Project { get; set; } = null!;
     }
 
